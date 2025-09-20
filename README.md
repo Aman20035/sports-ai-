@@ -1,78 +1,69 @@
-AI-Powered Full-Stack Website & Backend Builder
-for Non-Technical Founders
+# AI Website Builder 🚀
 
-Background
-In the fast-paced world of startups, countless visionary founders and entrepreneurs
-possess game-changing ideas but lack the technical expertise to transform those ideas
-into fully functional products. Existing no-code platforms like Framer and Webflow offer
-drag-and-drop design but fall short on true full-stack ownership, advanced
-customization, and seamless backend integration. Meanwhile, AI code generators such
-as v0 and Bold provide snippets of code generation but lack a unified visual canvas,
-robust backend logic creation, and comprehensive deployment capabilities.
+Generate a complete, responsive, and fully editable website from a plain‑English prompt. Text elements are clickable and editable, styles are modern (Tailwind), and you can download the generated HTML.
 
-Challenge
-The challenge is to engineer a platform that empowers non-technical founders to build,
-customize, and deploy production-grade full-stack web applications without writing a
-single line of code, yet with full control and transparency over both frontend and
-backend. This is a deeply technical and ambitious problem, demanding the convergence
-of advanced AI code synthesis, intuitive visual design, backend logic orchestration, and
-no-touch deployment pipelines.
+## Tech stack
 
-Key Features
+- Next.js 14 (React 18, TypeScript)
+- Tailwind CSS
+- Zustand, Framer Motion, Lucide Icons
+- Groq for AI (or offline smart‑template fallback)
 
-● Visual Frontend Builder: Users design the interface using a drag-and-drop
-canvas, with support for custom themes, responsive layouts, and interactive
-elements.
+## Requirements
 
-● AI-Driven Code Generation: Instantly generate clean, production-ready code
-(HTML, CSS, JavaScript, React) for every visual component, with the option to
-export or modify code directly.
+- Node.js ≥ 18.18.0 (or ≥ 20)
+- npm ≥ 9
 
-● Backend Logic & API Creation: AI models synthesize backend APIs, database
-schemas, authentication flows, and even business logic from user-defined
-requirements or visual blocks.
+Groq (optional, fallback still works):
+- `GROQ_API_KEY` from `https://console.groq.com`
 
-● Integrated Deployment Pipeline: One-click deployment of the entire stack
-(frontend, backend, database) to platforms like Vercel, Render, or Supabase
-complete with preview, rollback, and environment management.
+## One‑liner setup on another PC
 
-● Advanced Customization via Search Tags: Users can specify advanced
-requirements and features using tags (e.g., #ecommerce, #payment-gateway,
-#analytics, #multi-tenancy, #admin-dashboard), triggering tailored code and
-architecture generation.
+Replace `<REPO_URL>` with your repo and `<YOUR_GROQ_KEY>` with your key (or leave empty to use fallback).
 
-● AI Chat Assistant: Real-time guidance and troubleshooting, empowering users
-to refine designs, fix issues, or extend functionality through natural language.
-● Database Schema Visualizer & Logic Builder: Visual tools for crafting and
-understanding database relationships and backend workflows, with AI-powered
+### Windows PowerShell
+```powershell
+git clone <REPO_URL>; cd buildit\buildit; npm install; Set-Content -Path .env.local -Value "GROQ_API_KEY=<YOUR_GROQ_KEY>`nGROQ_MODEL=llama-3.1-8b-instant`nAI_TEMP=0.6`nAI_MAX_TOKENS=3000" -Encoding UTF8; npm run dev
+```
 
-suggestions for optimization and security.
+### macOS/Linux (bash/zsh)
+```bash
+git clone <REPO_URL> && cd buildit/buildit && npm install && printf "GROQ_API_KEY=<YOUR_GROQ_KEY>\nGROQ_MODEL=llama-3.1-8b-instant\nAI_TEMP=0.6\nAI_MAX_TOKENS=3000\n" > .env.local && npm run dev
+```
 
-● Code Snippet Upload & Visual Conversion: Users can import existing code
-snippets and convert them into editable visual components or backend logic
-blocks.
+Open http://localhost:3000, click “Get Started”, go to the Builder, enter a prompt, and Generate.
 
-Optional Features
-● Automated Testing & Monitoring: Integration of AI-generated unit tests and live
-monitoring dashboards for app health and performance.
+## Environment variables (.env.local)
 
-● Role-Based Access Control: Visual setup of user types, permissions, and
-authentication flows.
+```
+GROQ_API_KEY=your_groq_key_here   # optional; fallback works without it
+GROQ_MODEL=llama-3.1-8b-instant   # default model used by the API
+AI_TEMP=0.6                       # sampling temperature
+AI_MAX_TOKENS=3000                # output length cap
+```
 
-● Marketplace for Extensions: Access to pre-built modules, templates, and
-plugins for rapid feature addition.
+Notes:
+- If the key is missing, the API returns a full high‑quality smart template (no 500s).
+- You can also set `NEXT_PUBLIC_GROQ_API_KEY`; the API checks both.
 
-Objective
+## Scripts
 
-Build a Minimum Viable Product (MVP) that radically lowers the barrier for non-technical
-founders to launch sophisticated, scalable web applications. The MVP must emphasize
-simplicity, real-world usability, and robust functionality proving that even the most
-complex full-stack apps can be designed, built, and deployed by anyone, regardless of
-coding background.
-Focus Areas
+```bash
+npm run dev     # start dev server
+npm run build   # build for production
+npm start       # start production server
+```
 
-● No-Code & Low-Code Platform Engineering
-● AI-Powered Code Generation & Backend Synthesis
-● Visual Design Systems & Usability
-● End-to-End Deployment Automation
-● Advanced Customization & Extensibility
+## How generation works
+
+1. `/api/ai/generate-website` calls Groq (model defaults to `llama-3.1-8b-instant`).
+2. The response is sanitized: markdown fences removed, fragments wrapped into a full HTML doc, Tailwind injected if missing.
+3. If sections are sparse, a hero + features scaffold is added.
+4. Text tags get `data-editable="text"` and unique `data-id`s; a small script enables on‑click editing and posts updates to the parent preview.
+5. Without a key, an offline smart template is returned so the preview always works.
+
+## Troubleshooting
+
+- “Groq API key not found”: add `GROQ_API_KEY` to `.env.local`, then restart `npm run dev`.
+- Blank preview/backticks: hard‑refresh and Generate again (the sanitizer fixes this).
+- Node version error: use Node 18.18+ or 20+.
