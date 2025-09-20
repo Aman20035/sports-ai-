@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+AI-Powered Full-Stack Website & Backend Builder
+for Non-Technical Founders
 
-## Getting Started
+Background
+In the fast-paced world of startups, countless visionary founders and entrepreneurs
+possess game-changing ideas but lack the technical expertise to transform those ideas
+into fully functional products. Existing no-code platforms like Framer and Webflow offer
+drag-and-drop design but fall short on true full-stack ownership, advanced
+customization, and seamless backend integration. Meanwhile, AI code generators such
+as v0 and Bold provide snippets of code generation but lack a unified visual canvas,
+robust backend logic creation, and comprehensive deployment capabilities.
 
-First, run the development server:
+Challenge
+The challenge is to engineer a platform that empowers non-technical founders to build,
+customize, and deploy production-grade full-stack web applications without writing a
+single line of code, yet with full control and transparency over both frontend and
+backend. This is a deeply technical and ambitious problem, demanding the convergence
+of advanced AI code synthesis, intuitive visual design, backend logic orchestration, and
+no-touch deployment pipelines.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Key Features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+● Visual Frontend Builder: Users design the interface using a drag-and-drop
+canvas, with support for custom themes, responsive layouts, and interactive
+elements.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+● AI-Driven Code Generation: Instantly generate clean, production-ready code
+(HTML, CSS, JavaScript, React) for every visual component, with the option to
+export or modify code directly.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+● Backend Logic & API Creation: AI models synthesize backend APIs, database
+schemas, authentication flows, and even business logic from user-defined
+requirements or visual blocks.
 
-## Learn More
+● Integrated Deployment Pipeline: One-click deployment of the entire stack
+(frontend, backend, database) to platforms like Vercel, Render, or Supabase
+complete with preview, rollback, and environment management.
 
-To learn more about Next.js, take a look at the following resources:
+● Advanced Customization via Search Tags: Users can specify advanced
+requirements and features using tags (e.g., #ecommerce, #payment-gateway,
+#analytics, #multi-tenancy, #admin-dashboard), triggering tailored code and
+architecture generation.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+● AI Chat Assistant: Real-time guidance and troubleshooting, empowering users
+to refine designs, fix issues, or extend functionality through natural language.
+● Database Schema Visualizer & Logic Builder: Visual tools for crafting and
+understanding database relationships and backend workflows, with AI-powered
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+suggestions for optimization and security.
 
-## Deploy on Vercel
+● Code Snippet Upload & Visual Conversion: Users can import existing code
+snippets and convert them into editable visual components or backend logic
+blocks.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Optional Features
+● Automated Testing & Monitoring: Integration of AI-generated unit tests and live
+monitoring dashboards for app health and performance.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+● Role-Based Access Control: Visual setup of user types, permissions, and
+authentication flows.
+
+● Marketplace for Extensions: Access to pre-built modules, templates, and
+plugins for rapid feature addition.
+
+Objective
+
+Build a Minimum Viable Product (MVP) that radically lowers the barrier for non-technical
+founders to launch sophisticated, scalable web applications. The MVP must emphasize
+simplicity, real-world usability, and robust functionality proving that even the most
+complex full-stack apps can be designed, built, and deployed by anyone, regardless of
+coding background.
+Focus Areas
+
+● No-Code & Low-Code Platform Engineering
+● AI-Powered Code Generation & Backend Synthesis
+● Visual Design Systems & Usability
+● End-to-End Deployment Automation
+● Advanced Customization & Extensibility
